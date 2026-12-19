@@ -1,0 +1,11 @@
+[package]
+name = "boot"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+common = { path = "../common" }
+uefi = { version = "0.34.1", features = ["alloc", "global_allocator", "panic_handler", "logger"] }
+x86_64 = "0.15.2"
+goblin = { version = "0.9.3", default-features = false, features = ["elf32", "elf64", "endian_fd"] }
+log = "0.4.22"

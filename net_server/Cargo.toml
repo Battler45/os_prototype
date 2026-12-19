@@ -1,0 +1,8 @@
+[package]
+name = "net_server"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+common = { path = "../common" }
+libos = { path = "../libos" }

@@ -1,0 +1,8 @@
+/target/
+/esp/
+/build_initrd/
+*.tar
+*.efi
+*.elf
+.idea/
+.vscode/
