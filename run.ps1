@@ -1,3 +1,7 @@
+param(
+    [switch]$BuildOnly
+)
+
 $ErrorActionPreference = "Stop"
 $BASE_FLAGS = "-C relocation-model=static -C target-feature=-mmx,-sse,-sse2,-sse3,-ssse3,-sse4.1,-sse4.2,-avx,-avx2,+soft-float"
 
@@ -21,6 +25,7 @@ Copy-Item target\x86_64-unknown-none\release\shell build_initrd\shell
 "Diploma Microkernel OS on Rust (x86_64) - VFS Initrd Test File!" | Out-File -Encoding ascii build_initrd\readme.txt
 
 tar --format=ustar -cf build_initrd\initrd.tar -C build_initrd init vfs_server net_server kbd_drv shell readme.txt
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 $env:RUSTFLAGS = ""
 cargo build -p boot --target x86_64-unknown-uefi --release
@@ -31,6 +36,11 @@ if (Test-Path "esp") { Remove-Item -Recurse -Force "esp" }
 New-Item -ItemType Directory -Force -Path esp\EFI\BOOT | Out-Null
 Copy-Item target\x86_64-unknown-uefi\release\boot.efi esp\EFI\BOOT\BOOTX64.EFI
 Copy-Item target\x86_64-unknown-none\release\kernel esp\kernel.elf
+
+if ($BuildOnly) {
+    Write-Host "Build completed successfully." -ForegroundColor Green
+    exit 0
+}
 
 Write-Host "[4/4] Starting QEMU..." -ForegroundColor Green
 qemu-system-x86_64 `
